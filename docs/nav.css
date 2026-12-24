@@ -1,0 +1,27 @@
+
+:root{--header-height:72px}
+.top{position:sticky;top:12px;z-index:20;height:56px;margin:12px 0 -68px;background:none;border:0;backdrop-filter:none;pointer-events:none}
+.top .wrap{height:56px;width:min(1080px,100% - 32px);padding:0 8px 0 20px;border-radius:20px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(42,15,53,.16),0 0 0 1px rgba(42,15,53,.06);backdrop-filter:blur(12px);pointer-events:auto}
+.top .logo img{height:28px}.top .btn.small{min-height:40px}
+.top nav a{white-space:nowrap}
+.menu-open{display:none}
+@media(min-width:861px){
+  
+  .top{--full:min(1080px,100vw - 32px);--cut:calc((var(--full) - 404px)/2);filter:drop-shadow(0 8px 18px rgba(42,15,53,.18))}
+  .top .wrap{box-shadow:none;clip-path:inset(0 0 round 20px);transition:clip-path .35s var(--ease)}
+  .top .logo,.top .btn{transition:transform .35s var(--ease),background .2s}
+  .top nav{transition:opacity .2s,visibility .2s}
+  .top.small .wrap:not(:hover,:focus-within){clip-path:inset(2px var(--cut) round 18px)}
+  .top.small .wrap:not(:hover,:focus-within) .logo{transform:translateX(var(--cut))}
+  .top.small .wrap:not(:hover,:focus-within) .btn{transform:translateX(calc(var(--cut)*-1))}
+  .top.small .wrap:not(:hover,:focus-within) nav{opacity:0;visibility:hidden}
+}
+.side-menu{position:fixed;inset:0 0 0 auto;width:min(320px,86vw);height:100dvh;max-height:none;margin:0;padding:16px 20px 24px;border:0;background:#fff;color:var(--ink);box-shadow:-20px 0 50px rgba(42,15,53,.25);transform:translateX(100%);transition:transform .3s var(--ease),display .3s allow-discrete,overlay .3s allow-discrete}
+.side-menu[open]{display:flex;flex-direction:column;transform:none}
+@starting-style{.side-menu[open]{transform:translateX(100%)}}
+.side-menu::backdrop{background:rgba(42,15,53,.5)}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.side-menu nav{display:grid}.side-menu nav a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--border);font:800 24px/1 var(--heading);text-decoration:none}
+.side-menu .btn{margin-top:auto}.side-menu p{margin-top:12px;text-align:center;color:var(--muted);font-size:14px}
+.menu-close,.menu-open{width:44px;height:44px;border:0;border-radius:14px;background:var(--surface);color:var(--ink);place-items:center;cursor:pointer}.menu-close{display:grid}
+@media(max-width:860px){.js .menu-open{display:grid;margin-left:auto}.js .top .btn{display:none}}
