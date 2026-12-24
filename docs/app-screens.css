@@ -147,3 +147,5 @@
 .demo-caption:has(.try-hint){flex-wrap:wrap}
 .try-hint{display:none;flex-basis:100%}
 @media (hover:hover) and (pointer:fine){.try-hint{display:block}}
+.app-opening{position:absolute;inset:0;z-index:8;border-radius:inherit;overflow:hidden;pointer-events:none}
+.app-opening svg{display:block;width:100%;height:100%}

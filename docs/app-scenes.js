@@ -3,7 +3,7 @@
   const back = ui => ui.classList.remove('next')
   const compare = {
     actions: { open: next, back, flash: (ui, el) => el?.classList.add('flash') },
-    steps: [{ do: 'wait', ms: 700 }, { do: 'show' }, { do: 'tap', to: '.a-where', act: 'open' }, { do: 'wait', ms: 700 }, { do: 'move', to: '.shop.best .seal' }, { do: 'act', act: 'flash', to: '.shop.best' }, { do: 'wait', ms: 5200 }, { do: 'hide' }],
+    steps: [{ do: 'wait', ms: 350 }, { do: 'opening' }, { do: 'wait', ms: 900 }, { do: 'show' }, { do: 'tap', to: '.a-where', act: 'open' }, { do: 'wait', ms: 700 }, { do: 'move', to: '.shop.best .seal' }, { do: 'act', act: 'flash', to: '.shop.best' }, { do: 'wait', ms: 5200 }, { do: 'hide' }],
     final: [{ act: 'open' }],
   }
   const confirm = {

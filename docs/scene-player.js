@@ -65,6 +65,7 @@ if (typeof window !== 'undefined') window.ScenePlayer = (() => {
     cursor.innerHTML = ARROW
     app.appendChild(cursor)
     let at = { x: 300, y: 620 }
+    const opening = phone.closest('.hero') && !reduce.matches ? window.AppOpening?.mount(phone.querySelector('.screen')) : null
     const find = sel => (sel ? ui.querySelector(sel) : null)
     const act = (name, target) => { const fn = script.actions[name]; if (fn) fn(ui, target, { animate: !reduce.matches }) }
 
@@ -125,6 +126,7 @@ if (typeof window !== 'undefined') window.ScenePlayer = (() => {
       else if (step.do === 'move') await move(step.to)
       else if (step.do === 'tap') { if (step.to) await move(step.to); await tap(step) }
       else if (step.do === 'drag') await drag(step)
+      else if (step.do === 'opening') await opening?.play()
       else if (step.do === 'act') act(step.act, find(step.target || step.to))
     }
     function reset() {
@@ -162,6 +164,7 @@ if (typeof window !== 'undefined') window.ScenePlayer = (() => {
     phone.addEventListener('pointerenter', e => {
       if (!mouse(e)) return
       phone.classList.add('your-turn')
+      opening?.skip()
       if (!reduce.matches) { player.pause('user'); showCursor(false) }
     })
     phone.addEventListener('pointermove', e => {
