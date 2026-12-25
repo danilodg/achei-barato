@@ -2,7 +2,7 @@
 :root{--header-height:72px}
 .top{position:sticky;top:12px;z-index:20;height:56px;margin:12px 0 -68px;background:none;border:0;backdrop-filter:none;pointer-events:none}
 .top .wrap{height:56px;width:min(1080px,100% - 32px);padding:0 8px 0 20px;border-radius:20px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(42,15,53,.16),0 0 0 1px rgba(42,15,53,.06);backdrop-filter:blur(12px);pointer-events:auto}
-.top .logo svg{display:block;height:28px;width:auto;overflow:visible}.top .btn.small{min-height:40px}
+.top .logo svg,.top .logo img{display:block;height:36px;width:auto;overflow:visible}.top .btn.small{min-height:40px}
 .top nav a{white-space:nowrap}
 .menu-open{display:none}
 @media(min-width:861px){
@@ -29,5 +29,5 @@
   .logo-lens{animation:logo-search 1.5s ease-in-out .6s}
   .logo:hover .logo-lens,.logo:focus-visible .logo-lens{animation:logo-search-again 1.5s ease-in-out infinite}
 }
-@keyframes logo-search{25%{transform:translate(3px,-3px)}50%{transform:translate(5px,0)}75%{transform:translate(3px,3px)}}
-@keyframes logo-search-again{25%{transform:translate(3px,-3px)}50%{transform:translate(5px,0)}75%{transform:translate(3px,3px)}}
+@keyframes logo-search{25%{transform:translate(40px,-40px)}50%{transform:translate(66px,0)}75%{transform:translate(40px,40px)}}
+@keyframes logo-search-again{25%{transform:translate(40px,-40px)}50%{transform:translate(66px,0)}75%{transform:translate(40px,40px)}}
